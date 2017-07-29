@@ -83,7 +83,7 @@ public class ChineseNameSupport implements IMock<String, ChineseName>, ICheck<St
 String username;
 ```
 
-也有的时候，我们可能需要对某条规则。需要重设其的模拟器S或者检查器：
+也有的时候，我们可能需要对某条规则。需要重设其的模拟器或者检查器：
 
 ```java
 @Mocker(CustomMocker.class)// 重新指定模拟器
