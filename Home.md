@@ -36,7 +36,7 @@ boolean success = DataSupport.create().check(info);
 
 #### 进阶
 
-1. 指定throwable。是否允许进行数据模拟或有效性检测时，抛出异常。***(默认为false。不抛出异常)***
+1. 指定throwable。是否允许进行数据模拟或有效性检测时，抛出异常。 ***(默认为false。不抛出异常)***
 
 ```java
 DataSupport.create().throwable(throwable).[check/mock]
