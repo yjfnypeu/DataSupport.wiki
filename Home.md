@@ -15,6 +15,7 @@ DataSupport是一款。用于提供模拟创建数据与进行数据有效性检
 #### 简单用法
 分为两步进行使用：
 1. 直接对类属性进行规则定义：
+
 ```java
 public class UserInfo {
     //指定年龄在0-100岁
@@ -25,6 +26,7 @@ public class UserInfo {
 ```
 
 然后模拟创建数据或者进行数据检查：
+
 ```java
 // 模拟创建数据
 UserInfo info = DataSupport.create().mock(UserInfo.class);
@@ -34,16 +36,18 @@ boolean success = DataSupport.create().check(info);
 
 #### 进阶
 
-1. 指定throwable。是否允许进行数据模拟时。或则有效性检测时，抛出异常。
+1. 指定throwable。是否允许进行数据模拟或有效性检测时，抛出异常。***(默认为false。不抛出异常)***
+
 ```java
 DataSupport.create().throwable(throwable).[check/mock]
 ```
 
-2. 定义自己的规则进行使用: 如添加一个用于模拟、检测姓名的规则：
+2. 自定义规则：定义自己的规则进行使用: 如添加一个用于模拟、检测姓名的规则：
+
 ```java
 // 模拟器和检查器。至少需要指定其中一种。
-// 需注意。指定的模拟器与检查器。泛型指定的类型需要与此注解与注解所作用于的字段类型进行匹配。
-@Checker(ChineseNameSupport.class)// 指定检测器
+// 需注意:指定的模拟器与检查器,泛型指定的类型需要与此注解与注解所作用于的字段类型进行匹配。
+@Checker(ChineseNameSupport.class)// 指定检测器(检测器可以添加多个,在执行检测的时候将依次触发检测)
 @Mocker(ChineseNameSupport.class)// 指定模拟器
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
@@ -91,7 +95,6 @@ String username;
 @ChineseName
 String username;
 ```
-
 
 
 
